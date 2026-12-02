@@ -24,11 +24,24 @@ jobs:
           echo "Repo owner: junior1242"
           echo "Target Stack: NodeJS / MERN"
 
+      - name: Install dependencies
+        working-directory: "."
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build project if configured
+        working-directory: "."
+        run: npm run build --if-present
+
       - name: Verify Injected Secrets
         env:
           DB_URL: ${{ secrets.DATABASE_URL }}
           JWT_KEY: ${{ secrets.JWT_SECRET }}
         run: |
           if [ -z "$DB_URL" ]; then echo "Missing DATABASE_URL secret" && exit 1; fi
+          if [ -z "$JWT_KEY" ]; then echo "Missing JWT_SECRET secret" && exit 1; fi
           echo "Secrets successfully injected and detected in GitHub Actions runner!"
-          
