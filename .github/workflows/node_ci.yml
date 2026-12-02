@@ -30,4 +30,5 @@ jobs:
           JWT_KEY: ${{ secrets.JWT_SECRET }}
         run: |
           if [ -z "$DB_URL" ]; then echo "Missing DATABASE_URL secret" && exit 1; fi
-          echo "Secrets successfully injected and detected in GitHub Actions runner!
+          echo "Secrets successfully injected and detected in GitHub Actions runner!"
+          
