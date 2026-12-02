@@ -16,7 +16,7 @@ function App() {
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
         <div>
-          <h1>Testing started with Frappe WebHook</h1>
+          <h1>Get started with Frappe WebHook</h1>
 	  <h2>Testing WebHooks</h2>
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
