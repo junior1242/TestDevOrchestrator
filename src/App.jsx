@@ -17,7 +17,7 @@ function App() {
         </div>
         <div>
           <h1>Get started with Frappe WebHook</h1>
-	  <h2>You Mother***er Bitch</h2>
+	  <h2>Testing WebHooks</h2>
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
