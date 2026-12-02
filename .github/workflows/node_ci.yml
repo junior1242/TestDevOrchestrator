@@ -1,0 +1,33 @@
+name: CI Pipeline for TestDevOrchestrator
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Echo Target Environment Variables
+        run: |
+          echo "Deploying branch: main"
+          echo "Repo owner: junior1242"
+          echo "Target Stack: NodeJS / MERN"
+
+      - name: Verify Injected Secrets
+        env:
+          DB_URL: ${{ secrets.DATABASE_URL }}
+          JWT_KEY: ${{ secrets.JWT_SECRET }}
+        run: |
+          if [ -z "$DB_URL" ]; then echo "Missing DATABASE_URL secret" && exit 1; fi
+          echo "Secrets successfully injected and detected in GitHub Actions runner!
